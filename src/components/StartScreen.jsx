@@ -3,23 +3,23 @@ import React from 'react';
 export default function StartScreen({ onStartGame, leaderboard = [] }) {
   return (
     <div className="screen-overlay start-screen">
-      <h1>ASTEROIDS</h1>
+      <h1>FRAMESTEROIDS</h1>
       <p>
-        Navigate your spaceship through an asteroid field. Destroy asteroids to earn
-        points. Watch out for hostile UFOs and pick up glowing power-ups!
+        Navega con tu nave espacial a través de un campo de asteroides. Destrúyelos
+        para ganar puntos. ¡Ten cuidado con los OVNIs hostiles y recoge power-ups brillantes!
       </p>
       
       <div className="leaderboard-container">
-        <div className="leaderboard-title">HALL OF FAME</div>
+        <div className="leaderboard-title">SALÓN DE LA FAMA</div>
         <div className="leaderboard-table">
           {leaderboard.length === 0 ? (
             <div style={{ fontSize: '12px', opacity: 0.6, padding: '10px' }}>
-              NO RECORDS YET
+              SIN RÉCORDS AÚN
             </div>
           ) : (
             leaderboard.slice(0, 5).map((entry, index) => (
               <div key={index} className="leaderboard-row">
-                <span className="leaderboard-rank">{index + 1}ST</span>
+                <span className="leaderboard-rank">{index + 1}°</span>
                 <span className="leaderboard-name">{entry.name}</span>
                 <span className="leaderboard-score">{entry.score}</span>
               </div>
@@ -29,7 +29,7 @@ export default function StartScreen({ onStartGame, leaderboard = [] }) {
       </div>
       
       <button className="arcade-btn" onClick={onStartGame}>
-        START GAME
+        INICIAR JUEGO
       </button>
 
       <div className="waveframe-credits" style={{
@@ -41,7 +41,7 @@ export default function StartScreen({ onStartGame, leaderboard = [] }) {
         textTransform: 'uppercase',
         fontWeight: 'bold'
       }}>
-        BY WAVEFRAME STUDIO
+        POR WAVEFRAME STUDIO
       </div>
     </div>
   );

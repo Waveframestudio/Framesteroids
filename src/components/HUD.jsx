@@ -15,7 +15,7 @@ export default function HUD({ score, lives, comboMultiplier, powerups }) {
       <div className="hud-bar">
         <div className="hud-item score-display">
           <div className="score-area">
-            <div>SCORE: {score}</div>
+            <div>PUNTAJE: {score}</div>
             {comboMultiplier > 1 && (
               <span className="combo-badge">
                 COMBO x{comboMultiplier}
@@ -26,7 +26,7 @@ export default function HUD({ score, lives, comboMultiplier, powerups }) {
         
         <div className="hud-item lives-display">
           <div className="lives-container">
-            <span>LIVES:</span>
+            <span>VIDAS:</span>
             {livesArray.map((index) => (
               <svg key={index} className="life-icon" viewBox="0 0 30 30">
                 <polygon points="20,15 5,5 10,15 5,25" />
@@ -40,7 +40,7 @@ export default function HUD({ score, lives, comboMultiplier, powerups }) {
       <div className="powerup-indicators">
         {powerups.shield > 0 && (
           <div className="powerup-timer-bar">
-            <span className="timer-label shield">SHIELD: {powerups.shield.toFixed(1)}s</span>
+            <span className="timer-label shield">ESCUDO: {powerups.shield.toFixed(1)}s</span>
             <div className="bar-track" style={{ color: '#00ffff' }}>
               <div 
                 className="bar-fill" 
@@ -64,7 +64,7 @@ export default function HUD({ score, lives, comboMultiplier, powerups }) {
         
         {powerups.rapid > 0 && (
           <div className="powerup-timer-bar">
-            <span className="timer-label rapid">RAPID: {powerups.rapid.toFixed(1)}s</span>
+            <span className="timer-label rapid">RÁPIDO: {powerups.rapid.toFixed(1)}s</span>
             <div className="bar-track" style={{ color: '#ffea00' }}>
               <div 
                 className="bar-fill" 

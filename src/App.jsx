@@ -105,7 +105,7 @@ function App() {
   return (
     <>
       <header id="game-header">
-        <h1>ASTEROIDS</h1>
+        <h1>FRAMESTEROIDS</h1>
       </header>
 
       <div className="arcade-cabinet crt-effect">
@@ -113,8 +113,8 @@ function App() {
         <button 
           className="audio-toggle-btn" 
           onClick={toggleMute} 
-          title={isMuted ? "Unmute Sound" : "Mute Sound"}
-          aria-label={isMuted ? "Unmute sound" : "Mute sound"}
+          title={isMuted ? "Activar Sonido" : "Silenciar Sonido"}
+          aria-label={isMuted ? "Activar sonido" : "Silenciar sonido"}
         >
           {isMuted ? (
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -134,8 +134,8 @@ function App() {
         <button 
           className="fullscreen-toggle-btn" 
           onClick={toggleFullscreen} 
-          title={isFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"}
-          aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
+          title={isFullscreen ? "Salir de Pantalla Completa" : "Pantalla Completa"}
+          aria-label={isFullscreen ? "Salir de pantalla completa" : "Pantalla completa"}
         >
           {isFullscreen ? (
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">

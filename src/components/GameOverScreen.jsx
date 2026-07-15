@@ -48,15 +48,15 @@ export default function GameOverScreen({
 
   return (
     <div className="screen-overlay game-over-screen">
-      <h2>GAME OVER</h2>
+      <h2>JUEGO TERMINADO</h2>
       <div className="final-score">
-        FINAL SCORE: <span>{score}</span>
+        PUNTUACIÓN FINAL: <span>{score}</span>
       </div>
       
       {showInitialsForm ? (
         <div className="new-record-box" style={{ maxWidth: '360px', width: '100%' }}>
           <div className="new-record-title">
-            {isNewHighScore ? "★ NEW HIGH SCORE! ★" : "★ LEADERBOARD QUALIFIED! ★"}
+            {isNewHighScore ? "★ ¡NUEVO RÉCORD! ★" : "★ ¡CLASIFICADO EN LA TABLA! ★"}
           </div>
           
           {/* Initial Slots Display */}
@@ -155,18 +155,18 @@ export default function GameOverScreen({
               boxShadow: isComplete ? '0 4px 0 #a50, 0 8px 15px rgba(255, 136, 0, 0.1)' : 'none'
             }}
           >
-            SAVE SCORE
+            GUARDAR PUNTUACIÓN
           </button>
         </div>
       ) : (
         <>
           {isNewHighScore && !showInitialsForm && (
             <div className="high-score-announcement" style={{ marginBottom: '20px' }}>
-              ★ NEW HIGH SCORE ★
+              ★ NUEVO RÉCORD ★
             </div>
           )}
           <button className="arcade-btn" onClick={onRestart} style={{ marginTop: '10px' }}>
-            PLAY AGAIN
+            JUGAR DE NUEVO
           </button>
         </>
       )}

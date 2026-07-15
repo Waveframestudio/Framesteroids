@@ -115,7 +115,7 @@ export default function MobileControls({ onJoystickMove, onButtonPress, onButton
           onMouseUp={() => onButtonRelease(' ')}
           onMouseLeave={() => onButtonRelease(' ')}
         >
-          FIRE
+          FUEGO
         </button>
       </div>
     </div>
