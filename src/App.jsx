@@ -177,9 +177,7 @@ function App() {
         {gameState === 'GAMEOVER' && (
           <GameOverScreen
             score={score}
-            isNewHighScore={isNewHighScore}
-            qualifiesForLeaderboard={qualifiesForLeaderboard}
-            onSaveScore={handleSaveScore}
+            onGoToMenu={() => setGameState('START')}
             onRestart={handleStartGame}
           />
         )}
