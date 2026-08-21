@@ -1,48 +1,60 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import WaveframeLogo3D from './WaveframeLogo3D';
 
-export default function StartScreen({ onStartGame, leaderboard = [] }) {
+export default function StartScreen({ onStartGame }) {
+  // Listen for Space or Enter key presses to instantly start the game
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.code === 'Space' || e.code === 'Enter') {
+        e.preventDefault();
+        onStartGame();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [onStartGame]);
+
   return (
-    <div className="screen-overlay start-screen">
+    <div 
+      className="screen-overlay start-screen interactive-start"
+      onClick={onStartGame}
+      style={{ cursor: 'pointer' }}
+    >
+      <div className="arcade-badge">ARCADE SPACE SHOOTER</div>
       <h1>FRAMESTEROIDS</h1>
-      <p>
-        Navega con tu nave espacial a través de un campo de asteroides. Destrúyelos
-        para ganar puntos. ¡Ten cuidado con los OVNIs hostiles y recoge power-ups brillantes!
-      </p>
       
-      <div className="leaderboard-container">
-        <div className="leaderboard-title">SALÓN DE LA FAMA</div>
-        <div className="leaderboard-table">
-          {leaderboard.length === 0 ? (
-            <div style={{ fontSize: '12px', opacity: 0.6, padding: '10px' }}>
-              SIN RÉCORDS AÚN
-            </div>
-          ) : (
-            leaderboard.slice(0, 5).map((entry, index) => (
-              <div key={index} className="leaderboard-row">
-                <span className="leaderboard-rank">{index + 1}°</span>
-                <span className="leaderboard-name">{entry.name}</span>
-                <span className="leaderboard-score">{entry.score}</span>
-              </div>
-            ))
-          )}
-        </div>
+      <p className="start-description">
+        Destruye asteroides y naves enemigas. ¡Consigue power-ups y sobrevive!
+      </p>
+
+      {/* Quick Controls Badges */}
+      <div className="quick-controls">
+        <span className="control-pill">🕹️ MOVER</span>
+        <span className="control-pill">🚀 PROPULSIÓN</span>
+        <span className="control-pill">⚡ DISPARAR</span>
       </div>
       
-      <button className="arcade-btn" onClick={onStartGame}>
-        INICIAR JUEGO
+      {/* Big Pulsing Start Button */}
+      <button 
+        className="arcade-btn big-pulse-btn" 
+        onClick={(e) => {
+          e.stopPropagation();
+          onStartGame();
+        }}
+      >
+        ▶ ¡JUGAR AHORA!
       </button>
 
-      <div className="waveframe-credits" style={{
-        marginTop: '25px',
-        fontSize: '11px',
-        letterSpacing: '2.5px',
-        color: 'rgba(255, 136, 0, 0.65)',
-        textShadow: 'none',
-        textTransform: 'uppercase',
-        fontWeight: 'bold'
-      }}>
+      <div className="press-start-hint">
+        TOCA O PRESIONA ESPACIO PARA EMPEZAR
+      </div>
+
+      <div className="waveframe-credits">
         POR WAVEFRAME STUDIO
       </div>
+
+      {/* 3D Rotating Logo */}
+      <WaveframeLogo3D />
     </div>
   );
 }
