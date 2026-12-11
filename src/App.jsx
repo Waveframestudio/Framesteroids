@@ -15,7 +15,7 @@ const DEFAULT_LEADERBOARD = [
 ];
 
 function App() {
-  const [gameState, setGameState] = useState('START'); // 'START', 'PLAYING', 'GAMEOVER'
+  const [gameState, setGameState] = useState('START'); // 'START', 'FULLSCREEN_PROMPT', 'PLAYING', 'GAMEOVER'
   const [score, setScore] = useState(0);
   const [lives, setLives] = useState(3);
   const [leaderboard, setLeaderboard] = useState([]);
@@ -65,7 +65,7 @@ function App() {
     }
   };
 
-  const handleStartGame = () => {
+  const startActualGame = () => {
     setScore(0);
     setLives(3);
     setComboMultiplier(1);
@@ -73,6 +73,37 @@ function App() {
     setIsNewHighScore(false);
     setQualifiesForLeaderboard(false);
     setGameState('PLAYING');
+  };
+
+  // Start the game automatically as soon as fullscreen is entered from the prompt
+  useEffect(() => {
+    if (isFullscreen && gameState === 'FULLSCREEN_PROMPT') {
+      startActualGame();
+    }
+  }, [isFullscreen, gameState]);
+
+  const handleStartGame = () => {
+    if (document.fullscreenElement) {
+      startActualGame();
+    } else {
+      setGameState('FULLSCREEN_PROMPT');
+    }
+  };
+
+  const handleRequestFullscreenForStart = () => {
+    if (document.fullscreenElement) {
+      startActualGame();
+      return;
+    }
+
+    if (document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().catch((err) => {
+        console.warn(`Error attempting to enable fullscreen: ${err.message}`);
+        startActualGame();
+      });
+    } else {
+      startActualGame();
+    }
   };
 
   const handleGameOver = (finalScore) => {
@@ -174,6 +205,28 @@ function App() {
           <StartScreen onStartGame={handleStartGame} leaderboard={leaderboard} />
         )}
 
+        {gameState === 'FULLSCREEN_PROMPT' && (
+          <div className="screen-overlay fullscreen-prompt-screen">
+            <div className="arcade-badge fullscreen-warning-badge">
+              ⚠️ PANTALLA COMPLETA REQUERIDA
+            </div>
+            <h2 className="fullscreen-prompt-title">ANTES DE EMPEZAR</h2>
+            <p className="fullscreen-prompt-text">
+              Tocá el botón de pantalla completa para jugar. Ni bien se active, el juego comenzará automáticamente.
+            </p>
+            <button
+              className="arcade-btn big-pulse-btn fullscreen-center-btn"
+              onClick={handleRequestFullscreenForStart}
+              aria-label="Activar pantalla completa para empezar"
+            >
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
+                <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+              </svg>
+              <span>PANTALLA COMPLETA</span>
+            </button>
+          </div>
+        )}
+
         {gameState === 'GAMEOVER' && (
           <GameOverScreen
             score={score}
@@ -183,7 +236,7 @@ function App() {
         )}
 
         {/* Desktop control layouts */}
-        {gameState !== 'GAMEOVER' && <ControlsInfo />}
+        {(gameState === 'START' || gameState === 'PLAYING') && <ControlsInfo />}
       </div>
     </>
   );

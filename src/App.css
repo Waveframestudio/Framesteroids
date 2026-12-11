@@ -267,6 +267,44 @@ canvas {
   box-shadow: 0 0 8px var(--neon-green);
 }
 
+/* Fullscreen Required Prompt Overlay */
+.fullscreen-prompt-screen {
+  gap: 14px;
+  padding: 28px;
+}
+
+.fullscreen-warning-badge {
+  border-color: var(--neon-orange);
+  color: #ffcc00;
+  background: rgba(255, 136, 0, 0.18);
+  font-size: 11px;
+}
+
+.fullscreen-prompt-title {
+  font-size: 28px;
+  letter-spacing: 3px;
+  color: var(--neon-green);
+  text-shadow: 0 0 12px var(--neon-green);
+  margin: 0;
+}
+
+.fullscreen-prompt-text {
+  max-width: 440px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(255, 220, 170, 0.92);
+  margin-bottom: 10px;
+}
+
+.fullscreen-center-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 28px;
+  font-size: 16px;
+}
+
 /* General overlay style */
 .screen-overlay {
   position: absolute;
